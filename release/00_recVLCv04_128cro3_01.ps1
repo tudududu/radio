@@ -72,33 +72,54 @@ if (-Not (Test-Path -Path $cesta)) {
 # converting $durMinute to an integer
 $durSec = [int]$durMinute * 60
 
-# Creating the file name
-# $recFileName=$titleRec + "_" + $station + ".m4a" # bud
-$recFileName=$titleRec + "_" + $station + "_" + $shortDateTime + ".ogg"
 
-# In powershell I wanto meake a conditional expression. 
-# Based on input a string in variable $station I want to choose
-# 1 out of 3 optional variables and assign it to the output
-# variable $stream. Optional variables: $stream32, $stream256, $stream128
 
 # Define your optional variables
 $stream32 = "http://icecast2.play.cz:8000/cro3-32aac"
 $stream256 = "http://amp1.cesnet.cz:8000/cro3-256.ogg"
 $stream128 = "http://amp1.cesnet.cz:8000/cro3.ogg"
 $stream256ddur = "http://amp1.cesnet.cz:8000/cro-d-dur-256.ogg"
+$streamOxigenioAAC = "https://stream.oxigenio.fm/oxigenio_aac"
+$streamOxigenioMP3 = "https://stream.oxigenio.fm/oxigenio_mp3"
 
 # Use switch to assign the appropriate stream
 switch ($station) {
-    "32cro3" { $stream = $stream32 }
-    "128cro3" { $stream = $stream128 }
-    "256cro3" { $stream = $stream256 }
-    "256ddur" { $stream = $stream256ddur }
-    default { $stream = "Unknown station" }
+    "32cro3" {
+        $stream = $stream32
+        $fileExtension = "m4a"
+    }
+    "128cro3" {
+        $stream = $stream128
+        $fileExtension = "ogg"
+    }
+    "256cro3" {
+        $stream = $stream256
+        $fileExtension = "ogg"
+    }
+    "256ddur" {
+        $stream = $stream256ddur
+        $fileExtension = "ogg"
+    }
+    "oxAAC" {
+        $stream = $streamOxigenioAAC
+        $fileExtension = "m4a"
+    }
+    "oxMP3" {
+        $stream = $streamOxigenioMP3
+        $fileExtension = "mp3"
+    }
+    default {
+        throw "Unknown station '$station'"
+    }
 }
-# $stream = $stream128
+# $stream = $stream128 # for testing
+
+# Creating the file name using extension derived from station
+$recFileName = $titleRec + "_" + $station + "_" + $shortDateTime + "." + $fileExtension
 
 # Output the result
 Write-Host "Selected stream: $stream"
+Write-Host "Selected extension: .$fileExtension"
 
 
 $pathApp = "C:\Program Files\VideoLAN\VLC\vlc.exe"
