@@ -1,7 +1,7 @@
-# CreateScheduledTasks_std_01
+# CreateScheduledTasks
 # simple userName/password solution
-# script name schema: 04_test04_128cro3_01
-# ---------------------------------------------------------09
+# task/script name schema: [numRec]_[titleRec]_[station]_[durMinute] (04_test04_128cro3_01)
+# ---------------------------------------------------------
 
 # Use elevated execution
 if (-NOT ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -28,14 +28,8 @@ try {
 } catch {
     throw "User '$username' not found. Use '.\User' for local accounts or 'DOMAIN\User'."
 }
-# $taskName = "00_test03_01"  # $targetScriptName
-# $scriptPath = "c:\Users\Jan\Dropbox\doc\rec\radio\scheVLC\"
-# $scriptPath = $MyInvocation.MyCommand.Path
-# $scriptName = "00_test_01.ps1"
+
 $arg1 = "-NoProfile -ExecutionPolicy Bypass -File"
-# $file = "$scriptPath$scriptName"
-# $argAction = "$arg1 `"$file`""
-# $title = $numRec + "_" + $titleRec + "_" + $durMinute
 
 # Define the settings for the task, including setting it to wake the computer
 $settings = New-ScheduledTaskSettingsSet `
