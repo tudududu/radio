@@ -1,7 +1,13 @@
-00_bud_32cro3_03 Monday,Tuesday,Wednesday,Thursday,Friday,Saturday_7:58:15 Monday,Tuesday,Wednesday,Thursday,Friday,Saturday_12:02:15 Monday,Tuesday,Wednesday,Thursday,Friday_05:58:30 Daily_10:57:15 Daily_13:58:15 Daily_14:58:15 Daily_15:58:15 Daily_17:57:15 Daily_18:57:15 Monday_21:57:15 Sunday_09:57:14
+00_adHoc_256cro3_30 OneTime_2024-12-25;18:33
+00_adHoc_256cro3_45 OneTime_2026-04-03;14:25
+00_adHoc_256cro3_60 OneTime_2026-04-03;14:25
+
 00_adHoc_128cro3_30 OneTime_2024-12-15;10:00
 00_adHoc_128cro3_45 OneTime_2024-12-15;10:00
 00_adHoc_128cro3_60 OneTime_2024-12-15;10:00
+
+00_bud_32cro3_03 Monday,Tuesday,Wednesday,Thursday,Friday,Saturday_7:58:15 Monday,Tuesday,Wednesday,Thursday,Friday,Saturday_12:02:15 Monday,Tuesday,Wednesday,Thursday,Friday_05:58:30 Daily_10:57:15 Daily_13:58:15 Daily_14:58:15 Daily_15:58:15 Daily_17:57:15 Daily_18:57:15 Monday_21:57:15 Sunday_09:57:14
+
 01_sobota_128cro3_61 Saturday_08:00 Saturday_09:00 Saturday_10:00
 02_jazz_256cro3_31 Daily_11:00 Daily_18:00
 03_knizniPol_128cro3_31 Saturday_11:30
@@ -23,14 +29,14 @@
 22_akademie_256cro3_106 Tuesday_21:15
 23_radioatelier_256cro3_61 Wednesday_22:00
 26_artcafe_128cro3_58 Monday,Tuesday,Wednesday,Thursday,Friday_17:02
-27_adHoc_256cro3_30 OneTime_2024-12-25;18:33
-28_adHoc_256cro3_45 OneTime_2026-04-03;14:25
 
-29_oxiTest1_oxAAC_30 OneTime_2026-04-09;21:40
-30_oxiTest2_oxMP3_30 OneTime_2026-04-09;21:41
-36_oxiTest1_oxAAC_50 OneTime_2026-04-10;23:15
-37_oxiTest2_oxMP3_50 OneTime_2026-04-10;23:15
-
-33_test3_256cro3_10 OneTime_2026-04-09;21:55
-34_test4_128cro3_15 OneTime_2026-04-09;21:55
-35_test5_32cro3_15 OneTime_2026-04-09;21:55
+40_oxiInterferencias_oxAAC_60 Saturday_23:00
+40_oxiInterferencias_oxMP3_60 Saturday_23:00
+41_oxiLSNDJSML_oxAAC_60 Sunday_00:00
+41_oxiLSNDJSML_oxMP3_60 Sunday_00:00
+42_oxiExotica_oxAAC_60 Sunday_23:00
+42_oxiExotica_oxMP3_60 Sunday_23:00
+43_oxiPerolaNegra_oxAAC_120 Monday_00:00
+43_oxiPerolaNegra_oxMP3_120 Monday_00:00
+44_oxiPlanetaJazz_oxAAC_120 Saturday_21:00
+44_oxiPlanetaJazz_oxMP3_120 Saturday_21:00

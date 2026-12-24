@@ -44,4 +44,23 @@
 43_Partitury_256cro3_90 OneTime_2025-12-28;04:30
 44_Partitury_256cro3_120 OneTime_2025-12-28;06:00
 
-https://stream.oxigenio.fm/oxigenio_aac
+33_test3_256cro3_10 OneTime_2026-04-09;21:55
+34_test4_128cro3_15 OneTime_2026-04-09;21:55
+35_test5_32cro3_15 OneTime_2026-04-09;21:55
+
+29_oxiTest1_oxAAC_30 OneTime_2026-04-09;21:40
+30_oxiTest2_oxMP3_30 OneTime_2026-04-09;21:41
+36_oxiTest1_oxAAC_50 OneTime_2026-04-10;23:15
+37_oxiTest2_oxMP3_50 OneTime_2026-04-10;23:15
+
+
+45_stariMistri24_256cro3_62 OneTime_2026-12-24;14:00
+46_KoledovaniSVltavou_256cro3_135 OneTime_2026-12-24;16:15
+47_StestiZdraviPokojSvaty_256cro3_100 OneTime_2026-12-24;21:20
+48_VanoceVDopisech_128cro3_60 OneTime_2026-12-25;08:00
+49_zvony25_256cro3_06 OneTime_2026-12-25;12:00
+50_stariMistri24_256cro3_62 OneTime_2026-12-25;14:00
+51_VanoceRudyLinkaJanaKoubkovaDJMobley_256cro3_120 OneTime_2026-12-25;16:00
+52_Partitury_256cro3_120 OneTime_2026-12-26;06:00
+53_zvony26_256cro3_06 OneTime_2026-12-26;12:00
+54_CeskeNejenFolkoveVanoce_256cro3_62 OneTime_2026-12-26;16:00
