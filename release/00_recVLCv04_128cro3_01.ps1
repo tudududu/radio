@@ -82,11 +82,11 @@ $stream256ddur = "http://amp1.cesnet.cz:8000/cro-d-dur-256.ogg"
 $streamOxigenioAAC = "https://stream.oxigenio.fm/oxigenio_aac"
 $streamOxigenioMP3 = "https://stream.oxigenio.fm/oxigenio_mp3"
 
-# Use switch to assign the appropriate stream
+# Use switch to assign the appropriate stream and file extension
 switch ($station) {
     "32cro3" {
         $stream = $stream32
-        $fileExtension = "m4a"
+        $fileExtension = "aac"
     }
     "128cro3" {
         $stream = $stream128
@@ -102,7 +102,7 @@ switch ($station) {
     }
     "oxAAC" {
         $stream = $streamOxigenioAAC
-        $fileExtension = "m4a"
+        $fileExtension = "aac"
     }
     "oxMP3" {
         $stream = $streamOxigenioMP3
@@ -123,7 +123,13 @@ Write-Host "Selected extension: .$fileExtension"
 
 
 $pathApp = "C:\Program Files\VideoLAN\VLC\vlc.exe"
-$param = ":sout=#duplicate{dst=std{access=file,mux=ogg,dst=$cesta\$recFileName}}"
+if ($fileExtension -eq "ogg") {
+    $param = ":sout=#duplicate{dst=std{access=file,mux=ogg,dst=$cesta\$recFileName}}"
+} else {
+    # AAC/MP3: save the stream unmodified. Going through :sout sometimes gives an empty file,
+    # because VLC may fail to detect the AAC format when it joins the stream mid-frame.
+    $param = ":demux=dump :demuxdump-file=$cesta\$recFileName"
+}
 Write-Host "recFileName: $recFileName"
 Write-Host "durMinute: $durMinute"
 Write-Host "durSec: $durSec"

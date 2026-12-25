@@ -10,7 +10,7 @@ PowerShell scripts that record internet radio with VLC on Windows 11, driven by 
 
 ```powershell
 # Create/overwrite the tasks listed in release\list_06.txt.
-# Run from release\ in an already elevated shell; prompts for the Windows password.
+# Self-elevates; prompts for the Windows password.
 cd release
 .\createSchedTask.ps1
 
@@ -40,7 +40,7 @@ Consequences:
 - The template's name is hardcoded in `createSchedTask.ps1` and is itself a valid TaskId. Renaming it means updating that path and keeping the naming scheme.
 - Files in `scheVLC/` are generated copies. Edit the template, never the copies. Existing tasks keep their old copy until `createSchedTask.ps1` is rerun with their lines (or the template is copied over them).
 - Stations are defined only in the template's `switch ($station)` (stream URL and file extension): `32cro3`, `128cro3`, `256cro3`, `256ddur`, `oxAAC`, `oxMP3`. An unknown station throws only when the recording runs, not when the task is created.
-- The extension follows the station, but the VLC `mux=ogg` is hardcoded for all of them, including `.m4a` and `.mp3`.
+- Ogg stations are remuxed (`:sout`, `mux=ogg`); AAC and MP3 are saved unmodified (`:demux=dump`). Do not route AAC through `:sout`: VLC's format detection sometimes fails and leaves an empty file. Also, VLC is killed rather than closed, so `mux=mp4` files lack their index and are unplayable.
 
 ## Lists
 
@@ -55,11 +55,10 @@ Line format: `<TaskId> <Trigger> [<Trigger> ...]`, separated by single spaces. T
 - `Monday,Tuesday_06:01:00` (full English day names, no spaces)
 - `OneTime_2026-12-24;14:00`
 
-The parser does not skip blank lines, comments or headings. The files in `lists/` contain blank lines, year headings and a `//` line, so do not use them as `list_06.txt` unfiltered.
+Blank lines, comments (`//` or `#`) and lines without a trigger (e.g. year headings) are skipped.
 
 ## Gotchas
 
-- `list_06.txt` is opened relative to the current directory, not the script's. If the script elevates itself, the new process may start elsewhere and not find the list; hence the already elevated shell above.
+- The `32cro3` stream URL returned 404 on 2026-12-25; that station records empty files until the URL is replaced.
 - The account is hardcoded as `$env:COMPUTERNAME\Jan`. Use a backslash; a forward slash fails with 0x80070534.
-- README.md is partly outdated: it calls the script `createSchedTask_08.ps1` (now `createSchedTask.ps1`), places `list_06_baseList.txt` directly in `release\` (now `release\lists\`), and implies blank lines are ignored.
 - `bak/`, `doc/`, `log/` and `scheVLC/` are gitignored: old versions, saved chat notes, logs and generated output.

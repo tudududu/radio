@@ -151,11 +151,19 @@ $destPath = Join-Path -Path $parentDirectory -ChildPath "scheVLC"
 Write-Output "destPath: $destPath"
 
 # Read the target script names from the file
-$listFilePath = ".\list_06.txt"
+$listFilePath = Join-Path -Path $scriptDirectory -ChildPath "list_06.txt"
 $targetScriptNames = Get-Content -Path $listFilePath
 
 # Loop through each target script name and call the function
 foreach ($targetScriptName in $targetScriptNames) {
+    # Normalize whitespace; skip blank lines and comments (// or #)
+    $targetScriptName = ($targetScriptName -replace '\s+', ' ').Trim()
+    if ($targetScriptName -eq '' -or $targetScriptName -match '^(//|#)') { continue }
+    # Skip lines without any trigger, e.g. year headings
+    if ($targetScriptName -notmatch ' ') {
+        Write-Warning "Skipped line without a trigger: $targetScriptName"
+        continue
+    }
     Get-TargetScriptFilePath `
         -destination $destPath `
         -basename $targetScriptName `

@@ -2,10 +2,10 @@
 
 This project creates Windows Task Scheduler tasks from a simple text “list” that defines task names and their triggers. Each list line turns into one scheduled task with one or more triggers, and a per-task PowerShell script is prepared for execution.
 
-- Main script: `release\createSchedTask_08.ps1`
+- Main script: `release\createSchedTask.ps1`
 - Task folder in Task Scheduler: `\radioVLCp\`
 - Template script copied per task: `release\00_recVLCv04_128cro3_01.ps1` → `scheVLC\<TaskId>.ps1`
-- Input list (by default): `release\list_06.txt` (your repo also contains `release\list_06_baseList.txt`)
+- Input list (by default): `release\list_06.txt` (source lists to copy lines from are in `release\lists\`)
 
 ## Prerequisites
 
@@ -29,14 +29,14 @@ cd C:\Users\Jan\Dropbox\doc\rec\radio\release
 
 2) Ensure the input list exists:
 - Default expected file: `.\list_06.txt`
-- If your list is `list_06_baseList.txt`, either rename/copy it to `list_06.txt`:
+- To register the whole base list, copy it (this overwrites `list_06.txt`):
 ```powershell
-Copy-Item .\list_06_baseList.txt .\list_06.txt -Force
+Copy-Item .\lists\list_06_baseList.txt .\list_06.txt -Force
 ```
 
 3) Run the scheduler builder:
 ```powershell
-.\createSchedTask_08.ps1
+.\createSchedTask.ps1
 ```
 - The script will elevate if not already elevated.
 - When prompted for credentials, enter the password for the account configured in the script (default shown is `COMPUTERNAME\Jan`; you can also use `.\Jan`).
@@ -54,7 +54,8 @@ Get-ScheduledTask -TaskPath '\radioVLCp\' | Unregister-ScheduledTask -Confirm:$f
 ## Data list language (how to write list_06.txt)
 
 - Location: `release\list_06.txt`
-- Each non-empty line defines ONE task with one or more triggers.
+- Each line defines ONE task with one or more triggers.
+- Blank lines, comments (starting with `//` or `#`) and lines without a trigger (e.g. year headings) are skipped.
 - Fields are space-separated:
   - First field = TaskId (also used for the generated script name)
   - Remaining fields = Triggers
@@ -146,7 +147,7 @@ This project works with both 5.1 and 7+.
   - Use one of:
     - Session only: `Set-ExecutionPolicy -Scope Process Bypass`
     - Per-user: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force`
-    - One-shot: `powershell -NoProfile -ExecutionPolicy Bypass -File .\createSchedTask_08.ps1`
+    - One-shot: `powershell -NoProfile -ExecutionPolicy Bypass -File .\createSchedTask.ps1`
 - Not elevated
   - Run VS Code as Administrator or let the script relaunch elevated.
 - Username/SID mapping (0x80070534)
@@ -156,8 +157,8 @@ This project works with both 5.1 and 7+.
 
 ## Optional tweaks
 
-- If your list file is named differently, you can rename it to `list_06.txt`, or update the script to read `list_06_baseList.txt`.
-- If you prefer to parameterize the list path, consider adding a `-ListPath` parameter in the script and default it to `.\list_06.txt`.
+- If your list file is named differently, copy it to `release\list_06.txt`, or change `$listFilePath` in the script.
+- If you prefer to parameterize the list path, consider adding a `-ListPath` parameter in the script and default it to `list_06.txt` next to the script.
 
 ---
 Maintainer: GitHub Copilot
