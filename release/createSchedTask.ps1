@@ -171,14 +171,3 @@ foreach ($targetScriptName in $targetScriptNames) {
     # Output the triggers array if needed
     # $triggersArray
 }
-
-# ---------------------------------------------------------11
-### Key Changes:
-# 1. **Function Parameter**: The `Get-TargetScriptFilePath`
-# function now accepts an additional parameter, 
-# `$sourceFilePath`, which is the path of the file to be copied.
-# 2. **File Copying**: After processing the triggers, the script copies
-#  the source file to the new target path using `Copy-Item`.
-# 3. **Output Confirmation**: It outputs the path where the file was copied.
-
-# ---------------------------------------------------------11
