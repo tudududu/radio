@@ -1,3 +1,5 @@
+# input list v06
+
 00_adHoc_256cro3_30 OneTime_2024-12-25;18:33
 00_adHoc_256cro3_45 OneTime_2026-04-03;14:25
 00_adHoc_256cro3_60 OneTime_2026-04-03;14:25

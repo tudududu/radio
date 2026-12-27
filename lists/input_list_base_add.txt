@@ -1,3 +1,5 @@
+# input list v06
+
 2024
 
 24_vanocniDenEBU_256cro3_61 OneTime_2024-12-15;10:00 OneTime_2024-12-15;15:00 OneTime_2024-12-15;20:00 OneTime_2024-12-15;21:00
@@ -53,7 +55,7 @@
 36_oxiTest1_oxAAC_50 OneTime_2026-04-10;23:15
 37_oxiTest2_oxMP3_50 OneTime_2026-04-10;23:15
 
-
+# vanoce 2026
 45_stariMistri24_256cro3_62 OneTime_2026-12-24;14:00
 46_KoledovaniSVltavou_256cro3_135 OneTime_2026-12-24;16:15
 47_StestiZdraviPokojSvaty_256cro3_100 OneTime_2026-12-24;21:20
