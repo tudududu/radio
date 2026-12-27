@@ -61,4 +61,5 @@ Blank lines, comments (`//` or `#`) and lines without a trigger (e.g. year headi
 
 - The `32cro3` stream URL returned 404 on 2026-12-25; that station records empty files until the URL is replaced.
 - The account is hardcoded as `$env:COMPUTERNAME\Jan`. Use a backslash; a forward slash fails with 0x80070534.
+- Recordings made before 2026-12-25 with `.m4a`/`.mp3` names are Ogg inside. `tools/repairOggContainer.ps1 -Src <folder>` (needs ffmpeg) repairs them losslessly into a `fixed` subfolder.
 - Besides the input list, `bak/`, `doc/`, `log/` and `scheVLC/` are gitignored: old versions, saved chat notes, logs and generated output.

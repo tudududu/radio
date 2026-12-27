@@ -154,6 +154,8 @@ This project works with both 5.1 and 7+.
   - Use `.\Jan` or `COMPUTERNAME\Jan`, verify with the SID test above.
 - Verify tasks created
   - `Get-ScheduledTask -TaskPath '\radioVLCp\'` and inspect triggers/actions.
+- Old `.m4a`/`.mp3` recordings are really Ogg files
+  - Recordings made before 2026-12-25 can be repaired without re-encoding (needs ffmpeg): `.\tools\repairOggContainer.ps1 -Src <folder>`. Repaired files go to the `fixed` subfolder; originals are kept.
 
 ## Optional tweaks
 
