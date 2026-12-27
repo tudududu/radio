@@ -146,12 +146,12 @@ Write-Output "ScriptDirectory: $scriptDirectory"
 $parentDirectory = Split-Path -Path $scriptDirectory -Parent
 Write-Output "Parent Directory: $parentDirectory"
 # Define the source file path
-$sourceFilePath = Join-Path -Path $parentDirectory -ChildPath "release\00_recVLCv04_128cro3_01.ps1"
+$sourceFilePath = Join-Path -Path $parentDirectory -ChildPath "rec_script\00_recVLCv04_128cro3_01.ps1"
 $destPath = Join-Path -Path $parentDirectory -ChildPath "scheVLC"
 Write-Output "destPath: $destPath"
 
 # Read the target script names from the file
-$listFilePath = Join-Path -Path $scriptDirectory -ChildPath "list_06.txt"
+$listFilePath = Join-Path -Path $parentDirectory -ChildPath "lists\input_list.txt"
 $targetScriptNames = Get-Content -Path $listFilePath
 
 # Loop through each target script name and call the function

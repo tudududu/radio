@@ -9,7 +9,7 @@ PowerShell scripts that record internet radio with VLC on Windows 11, driven by 
 ## Commands
 
 ```powershell
-# Create/overwrite the tasks listed in release\list_06.txt.
+# Create/overwrite the tasks listed in lists\input_list.txt.
 # Self-elevates; prompts for the Windows password.
 cd release
 .\createSchedTask.ps1
@@ -24,30 +24,30 @@ Get-ScheduledTask -TaskPath '\radioVLCp\' | Unregister-ScheduledTask -Confirm:$f
 $e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\createSchedTask.ps1), [ref]$null, [ref]$e); $e
 
 # Try the recorder directly: as named, it records 128cro3 for 1 minute
-.\00_recVLCv04_128cro3_01.ps1
+..\rec_script\00_recVLCv04_128cro3_01.ps1
 ```
 
 `createSchedTask.ps1` changes the system's scheduled tasks and asks for a password interactively, so leave running it to the user unless asked.
 
 ## Architecture
 
-1. `release/createSchedTask.ps1` reads `release/list_06.txt`. For each line it copies the recorder template to `scheVLC/<TaskId>.ps1` and registers a task `\radioVLCp\<TaskId>` (wake to run, parallel instances, highest run level) that runs the copy.
-2. `release/00_recVLCv04_128cro3_01.ps1` is that template. It takes no parameters: **the recorder parses its own file name**, `[numRec]_[titleRec]_[station]_[durMinute]`, to get the station and duration. It starts VLC, sleeps for the duration, then kills the process. Recordings go to `%USERPROFILE%\Documents\rec\vlc\<titleRec>_<station>_<yyMMdd_HHmm>.<ext>`.
+1. `release/createSchedTask.ps1` reads `lists/input_list.txt`. For each line it copies the recorder template to `scheVLC/<TaskId>.ps1` and registers a task `\radioVLCp\<TaskId>` (wake to run, parallel instances, highest run level) that runs the copy.
+2. `rec_script/00_recVLCv04_128cro3_01.ps1` is that template. It takes no parameters: **the recorder parses its own file name**, `[numRec]_[titleRec]_[station]_[durMinute]`, to get the station and duration. It starts VLC, sleeps for the duration, then kills the process. Recordings go to `%USERPROFILE%\Documents\rec\vlc\<titleRec>_<station>_<yyMMdd_HHmm>.<ext>`.
 
 Consequences:
 
 - A TaskId must have exactly four `_`-separated fields, so `titleRec` cannot contain `_`.
-- The template's name is hardcoded in `createSchedTask.ps1` and is itself a valid TaskId. Renaming it means updating that path and keeping the naming scheme.
+- The template's path is hardcoded in `createSchedTask.ps1`, and its file name is itself a valid TaskId. Moving or renaming it means updating that path and keeping the naming scheme.
 - Files in `scheVLC/` are generated copies. Edit the template, never the copies. Existing tasks keep their old copy until `createSchedTask.ps1` is rerun with their lines (or the template is copied over them).
 - Stations are defined only in the template's `switch ($station)` (stream URL and file extension): `32cro3`, `128cro3`, `256cro3`, `256ddur`, `oxAAC`, `oxMP3`. An unknown station throws only when the recording runs, not when the task is created.
 - Ogg stations are remuxed (`:sout`, `mux=ogg`); AAC and MP3 are saved unmodified (`:demux=dump`). Do not route AAC through `:sout`: VLC's format detection sometimes fails and leaves an empty file. Also, VLC is killed rather than closed, so `mux=mp4` files lack their index and are unplayable.
 
 ## Lists
 
-`release/list_06.txt` is the working input and may be empty. The sources are in `release/lists/`; copy the lines to be registered from there:
+`lists/input_list.txt` is the working input. It is gitignored, so a fresh clone lacks it. The tracked sources are next to it; copy the lines to be registered from there:
 
-- `list_06_baseList.txt`: recurring programmes and the `00_adHoc_*` tasks
-- `list_06_add.txt`: one-off recordings (e.g. Christmas specials), grouped by year
+- `input_list_base.txt`: recurring programmes and the `00_adHoc_*` tasks
+- `input_list_base_add.txt`: one-off recordings (e.g. Christmas specials), grouped by year
 
 Line format: `<TaskId> <Trigger> [<Trigger> ...]`, separated by single spaces. Triggers (time is `HH:MM` or `HH:MM:SS`, local):
 
@@ -61,4 +61,4 @@ Blank lines, comments (`//` or `#`) and lines without a trigger (e.g. year headi
 
 - The `32cro3` stream URL returned 404 on 2026-12-25; that station records empty files until the URL is replaced.
 - The account is hardcoded as `$env:COMPUTERNAME\Jan`. Use a backslash; a forward slash fails with 0x80070534.
-- `bak/`, `doc/`, `log/` and `scheVLC/` are gitignored: old versions, saved chat notes, logs and generated output.
+- Besides the input list, `bak/`, `doc/`, `log/` and `scheVLC/` are gitignored: old versions, saved chat notes, logs and generated output.

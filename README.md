@@ -4,8 +4,8 @@ This project creates Windows Task Scheduler tasks from a simple text “list” 
 
 - Main script: `release\createSchedTask.ps1`
 - Task folder in Task Scheduler: `\radioVLCp\`
-- Template script copied per task: `release\00_recVLCv04_128cro3_01.ps1` → `scheVLC\<TaskId>.ps1`
-- Input list (by default): `release\list_06.txt` (source lists to copy lines from are in `release\lists\`)
+- Template script copied per task: `rec_script\00_recVLCv04_128cro3_01.ps1` → `scheVLC\<TaskId>.ps1`
+- Input list (by default): `lists\input_list.txt` (not tracked in git; copy lines from `lists\input_list_base.txt` and `lists\input_list_base_add.txt`)
 
 ## Prerequisites
 
@@ -28,10 +28,10 @@ cd C:\Users\Jan\Dropbox\doc\rec\radio\release
 ```
 
 2) Ensure the input list exists:
-- Default expected file: `.\list_06.txt`
-- To register the whole base list, copy it (this overwrites `list_06.txt`):
+- Default expected file: `..\lists\input_list.txt`
+- To register the whole base list, copy it (this overwrites `input_list.txt`):
 ```powershell
-Copy-Item .\lists\list_06_baseList.txt .\list_06.txt -Force
+Copy-Item ..\lists\input_list_base.txt ..\lists\input_list.txt -Force
 ```
 
 3) Run the scheduler builder:
@@ -51,9 +51,9 @@ Get-ScheduledTask -TaskPath '\radioVLCp\'
 Get-ScheduledTask -TaskPath '\radioVLCp\' | Unregister-ScheduledTask -Confirm:$false
 ```
 
-## Data list language (how to write list_06.txt)
+## Data list language (how to write input_list.txt)
 
-- Location: `release\list_06.txt`
+- Location: `lists\input_list.txt`
 - Each line defines ONE task with one or more triggers.
 - Blank lines, comments (starting with `//` or `#`) and lines without a trigger (e.g. year headings) are skipped.
 - Fields are space-separated:
@@ -157,8 +157,8 @@ This project works with both 5.1 and 7+.
 
 ## Optional tweaks
 
-- If your list file is named differently, copy it to `release\list_06.txt`, or change `$listFilePath` in the script.
-- If you prefer to parameterize the list path, consider adding a `-ListPath` parameter in the script and default it to `list_06.txt` next to the script.
+- If your list file is named differently, copy it to `lists\input_list.txt`, or change `$listFilePath` in the script.
+- If you prefer to parameterize the list path, consider adding a `-ListPath` parameter in the script and default it to `lists\input_list.txt`.
 
 ---
 Maintainer: GitHub Copilot
