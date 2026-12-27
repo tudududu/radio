@@ -1,6 +1,8 @@
 bak/
 scheVLC/
+scheFF/
 log/
 *.log
 doc/
 lists/input_list.txt
+lists/input_list_ffmpeg.txt

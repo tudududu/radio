@@ -51,6 +51,24 @@ Get-ScheduledTask -TaskPath '\radioVLCp\'
 Get-ScheduledTask -TaskPath '\radioVLCp\' | Unregister-ScheduledTask -Confirm:$false
 ```
 
+## ffmpeg recorder (optional)
+
+An alternative to the VLC recorder that survives dropped connections. It is fully separate, so both can run side by side:
+
+| | VLC (default) | ffmpeg |
+|---|---|---|
+| Command | `.\createSchedTask.ps1` | `.\createSchedTask.ps1 -Recorder ffmpeg` |
+| Input list | `lists\input_list.txt` | `lists\input_list_ffmpeg.txt` |
+| Task folder | `\radioVLCp\` | `\radioFFp\` |
+| Template | `rec_script\00_recVLCv04_128cro3_01.ps1` | `rec_script\00_recFFv01_128cro3_01.ps1` |
+| Generated scripts | `scheVLC\` | `scheFF\` |
+| Recordings | `Documents\rec\vlc` | `Documents\rec\ffmpeg` |
+
+- Requires `ffmpeg` in PATH (`winget install Gyan.FFmpeg`).
+- Create `lists\input_list_ffmpeg.txt` first (not tracked in git); it uses the same format as `input_list.txt`.
+- If the stream drops, recording continues in a new file: `name.ogg`, `name_p2.ogg`, ...
+- Each run writes a log to `Documents\rec\ffmpeg\log`. The task's Last Run Result is 0 = complete, 1 = nothing recorded or setup error, 2 = interrupted.
+
 ## Data list language (how to write input_list.txt)
 
 - Location: `lists\input_list.txt`

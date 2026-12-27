@@ -1,17 +1,38 @@
 # CreateScheduledTasks
 # simple userName/password solution
 # task/script name schema: [numRec]_[titleRec]_[station]_[durMinute] (04_test04_128cro3_01)
+# Usage: .\createSchedTask.ps1 [-Recorder vlc|ffmpeg]   (default: vlc)
 # ---------------------------------------------------------
+param(
+    [ValidateSet('vlc', 'ffmpeg')]
+    [string]$Recorder = 'vlc'
+)
 
 # Use elevated execution
 if (-NOT ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Warning "Script requires administrative privileges. Restarting with elevation..."
-    Start-Process PowerShell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs
+    Start-Process PowerShell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Recorder $Recorder" -Verb RunAs
     exit
 }
 
-# Define the task name and action
-$taskPath = "\radioVLCp\"          # Task folder path must start/end with '\'
+# Settings per recorder; separate folders keep the two setups independent.
+# Task folder path must start/end with '\'
+switch ($Recorder) {
+    'vlc' {
+        $taskPath = "\radioVLCp\"
+        $templateName = "00_recVLCv04_128cro3_01.ps1"
+        $destName = "scheVLC"
+        $listName = "input_list.txt"
+    }
+    'ffmpeg' {
+        $taskPath = "\radioFFp\"
+        $templateName = "00_recFFv01_128cro3_01.ps1"
+        $destName = "scheFF"
+        $listName = "input_list_ffmpeg.txt"
+    }
+}
+
+# Define the user account
 $username = "$env:COMPUTERNAME\Jan"  # Use DOMAIN\User or .\User (not a '/')
 # Avoid hardcoding passwords; prompt at runtime if not provided
 if (-not $password) {
@@ -146,12 +167,14 @@ Write-Output "ScriptDirectory: $scriptDirectory"
 $parentDirectory = Split-Path -Path $scriptDirectory -Parent
 Write-Output "Parent Directory: $parentDirectory"
 # Define the source file path
-$sourceFilePath = Join-Path -Path $parentDirectory -ChildPath "rec_script\00_recVLCv04_128cro3_01.ps1"
-$destPath = Join-Path -Path $parentDirectory -ChildPath "scheVLC"
+$sourceFilePath = Join-Path -Path $parentDirectory -ChildPath "rec_script\$templateName"
+$destPath = Join-Path -Path $parentDirectory -ChildPath $destName
+New-Item -ItemType Directory -Force -Path $destPath | Out-Null
 Write-Output "destPath: $destPath"
 
 # Read the target script names from the file
-$listFilePath = Join-Path -Path $parentDirectory -ChildPath "lists\input_list.txt"
+$listFilePath = Join-Path -Path $parentDirectory -ChildPath "lists\$listName"
+if (-not (Test-Path -Path $listFilePath)) { throw "Input list not found: $listFilePath" }
 $targetScriptNames = Get-Content -Path $listFilePath
 
 # Loop through each target script name and call the function
