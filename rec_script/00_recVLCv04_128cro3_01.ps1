@@ -1,3 +1,5 @@
+# 00_recVLCv04_128cro3_01
+
 # Ensure that the execution policy allows your script to run
 Set-ExecutionPolicy Bypass -Scope Process -Force
 
@@ -6,7 +8,6 @@ Write-Output "File Path:$scriptPath"
 # Get the full path of the script
 
 # Define the filename
-#$filename = "00_test04_01.bat"
 # Extract the file name from the path
 $fileName = [System.IO.Path]::GetFileName($scriptPath)
 
